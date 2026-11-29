@@ -11,7 +11,7 @@ Brand facts for the Plain Files demo, shared by the recording, trailer, and teas
 - **WYSIWYG first.** Plain Files opens as an editor, not a file browser: headings grow, bold and italics render, and tables behave while you write. The document on disk remains plain Markdown (CommonMark + GFM).
 - **Name:** Plain Files, two words.
 - **Tagline:** “Your words stay yours.”
-- **Beat:** “Write as you see it. Keep a .md file. Sync your folder. Review suggestions.” The order matters: start with writing, then make the file ownership, sync, and collaborative review visible.
+- **Beat:** “Write. Save. Sync. Yours.” Start in the editor, prove the file is ordinary Markdown, show the same file in Finder and Files, then return to the note.
 - **Files, not lock-in.** One readable `.md` file per note lives in a folder you choose. Open it in another editor, keep it in Files or iCloud Drive, or sync it with the tool you already use. There is no proprietary document format or required sync service.
 - **Agents suggest; you decide.** Agents can leave comments or proposed edits. Suggestions stay reviewable until you accept or reject them; the original file remains yours.
 - **Platforms:** macOS is the primary experience. iOS is a developer-only build from source, not a shipped mobile product.

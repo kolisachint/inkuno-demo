@@ -1,14 +1,12 @@
 # Plain Files — Your words stay yours
 
-**Write as you see it. Keep a `.md` file. Sync your folder. Review suggestions.**
+**Write. Save. Sync. Yours.**
 
 Plain Files starts where writing starts: in a calm WYSIWYG Markdown editor. Headings grow, bold and italics render, and tables behave while you type. Then comes the important part: the document is a plain Markdown file in a folder you choose, readable in any editor and not trapped in an app.
 
 Keep that folder in Files, iCloud Drive, git, or another sync tool you trust. There is no proprietary document format and no required sync service. On macOS, Plain Files is designed to feel at home alongside the folders you already use; iOS remains a developer-only build from source.
 
-When an agent helps, it leaves a comment or a suggested change for you to review. Accept it, reject it, or keep writing — your file stays yours.
-
-The app lives at [github.com/kolisachint/inkuno](https://github.com/kolisachint/inkuno). **This repo holds the Plain Files demo assets**: the recorded terminal session, the 60 s trailer, the 30 s cutdown, and the 15 s teaser (see [Demo pipeline](#demo-pipeline) below).
+The app lives at [github.com/kolisachint/inkuno](https://github.com/kolisachint/inkuno). **This repo holds the Plain Files demo assets**: the real Mac editor capture, the 60 s trailer, the 30 s cutdown, and the 15 s teaser (see [Demo pipeline](#demo-pipeline) below).
 
 ## Why Plain Files
 
@@ -74,12 +72,12 @@ Everything for the launch films lives in `v2/`; the finished films are committed
 | Trailer render | 60 s, 1920x1080, with score and SFX |
 | Cutdown render | 30 s, 1920x1080 |
 | Teaser renders | 15 s in three aspects (+ poster image) |
-| Demo recording | 1080p recording (4K master rebuilt by `v2/recording/`) |
+| Demo recording | Real Inkuno Mac window capture, 4K/30 master |
 
 Pipeline (each step has a README in its folder):
 
 1. **Direction**: `v2/direction.md`, shot lists `v2/trailer-60.md`, `v2/cutdown-30.md`, `v2/teaser-15.md`.
-2. **Recording**: `v2/recording/` records an asciinema cast and renders exact cue times to `cues.json`.
+2. **Recording**: `v2/recording/` captures the real Inkuno Mac window and resolves cue times to `cues.json`.
 3. **Score**: `v2/music/` synthesizes the original score in Python: `python3 v2/music/score.py --film <trailer60|cutdown30|teaser15> --events v2/<film>/events.json`.
 4. **Films**: HyperFrames projects in `v2/trailer60/`, `v2/cutdown30/`, `v2/teaser15/{9x16,1x1,16x9}/`. Each `build.py` turns `cues.json` into the edit so picture and sound cannot drift.
 
@@ -87,8 +85,8 @@ Pipeline (each step has a README in its folder):
 
 | Path | What it is |
 |---|---|
-| `brand/` | Brand facts: `wordmark.txt`, `brand.json` (name, tagline, warm-notes palette, Inter + JetBrains Mono OFL, install lines). |
-| `recording/` | VHS recording of the scripted session (tape source plus `run-mock.sh` and `reset-sample.sh`). |
+| `brand/` | Brand facts: `wordmark.txt`, `brand.json` (name, tagline, GPUI Dark palette, Inter + JetBrains Mono OFL, install lines). |
+| `recording/` | Legacy VHS demo assets; the Plain Files launch capture plan lives in `v2/recording/`. |
 | `trailer/` | 45 s HyperFrames project wrapping the recording (`storyboard.md` is the scene plan). |
 | `teaser/` | The 15 s social teaser (see `teaser/`). |
 | `out/` | Generated media, committed per `.gitignore`. |
