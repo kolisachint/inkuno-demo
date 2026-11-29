@@ -1,5 +1,5 @@
 {
-  "description": "Plain Files refilm sketch: a person writes a trip note in Inkuno, then follows the same plain Markdown file through Finder and Files/iCloud. The editor is the first image. No agent, CLI, approval, or versioning story.",
+  "description": "Plain Files refilm sketch: a person writes a trip note in Inkuno, then follows the same plain Markdown file through Finder and Files/iCloud. The editor is the first image. No agent, CLI, approval, or versioning story. Capture sketch only: the run-mock.sh mock flow is v1-only (see recording/scenario.json); the llm key below is a minimal no-op placeholder so mock tooling can parse this file.",
   "model": {"id": "scripted-demo", "name": "Scripted demo model", "provider": "demo"},
   "prepare": [["inkuno", "vault", "/tmp/inkuno-demo-vault"]],
   "beats": [
@@ -22,6 +22,12 @@
       "name": "Yours",
       "screen": "Return to Inkuno and reopen the same Markdown file. The styled heading, prose, and table match. End on the words: Your words stay yours.",
       "tagline": "Your words stay yours."
+    }
+  ],
+  "llm": [
+    {
+      "text": "Your words stay yours.",
+      "tool_calls": []
     }
   ],
   "capture": {

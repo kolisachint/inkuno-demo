@@ -7,7 +7,7 @@ reasons: `v2/recording.md` §3.
 
 | File | What |
 |---|---|
-| `scenario.json` | the scripted model turns (`delay_s` holds the red beat, turn 5; the summary, turn 8) |
+| `scenario.json` | the Trip-plan capture sketch (beats Write → Save → Sync → Yours). Capture plan only — not a run-mock input; the mock flow is v1-only (`recording/scenario.json`). Its `llm` key is a minimal no-op placeholder so mock tooling can still parse the file |
 | `record_cast.py` | drives a 117x32 tmux pane and records `hoocode-v2.cast` with asciinema |
 | `cast-rc.sh` | the bash rc inside the recording: prompt, env, `hoocode` function (not run by hand) |
 | `hoocode-v2.cast` | the recording (asciinema v2, real timing) |

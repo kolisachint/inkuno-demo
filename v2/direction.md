@@ -124,7 +124,7 @@ the placeholder geometry (sizes, timings) so the edit does not move.
 | `[[Links]]`, tags and daily notes | `README.md` ("Linked notes"), `docs/user/src/links.md`, `daily-notes.md` |
 | Mermaid diagrams in notes; `inkuno render` checks and draws | `README.md` ("More than notes"), `docs/user/src/agents.md` (`render`) |
 | Agents: `inkuno read`, `new`, `edit`, `append`, `write`, `comment` from any shell agent | `docs/user/src/agents.md` (Commands table) |
-| Nothing applied without your say-so: `write` proposes, changes wait until accept/reject | `agents.md` ("Pending changes"), tagline in Inkuno `brand.json` |
+| Your words stay yours: nothing is applied without your say-so — `write` proposes, changes wait until accept/reject | Tagline in Inkuno `brand.json`; `agents.md` ("Pending changes") |
 | Comments are HTML comments GitHub hides; `Ctrl + Shift + M` annotates | `docs/user/src/comments.md` |
 | Versions: `rev save/list/show/diff`; trash keeps deleted notes restorable | `agents.md` (Versions), `docs/user/src/navigation.md` (trash) |
 | Keyboard first: palette `Ctrl + P`, commands `F10`, shortcuts `F1`, all rebindable | `README.md`, `docs/user/src/shortcuts.md` |
@@ -161,7 +161,7 @@ Mac take (the old xterm/VHS cue grid is retired).
 
 | Previous take | Plain Files concept (this doc) |
 |---|---|
-| Concept "Write. Ask. Approve. Keep." (styled typing, CLI draft, pending accept, versions/sync) | "Write. Save. Sync. Yours." (WYSIWYG editor, ordinary `.md` file, Finder/Files/iCloud) |
+| Previous-take concept (agent beats: styled typing, CLI draft, pending accept, versions/sync) | "Write. Save. Sync. Yours." (WYSIWYG editor, ordinary `.md` file, Finder/Files/iCloud) |
 | Cyan `#00F0FF` signal on near-black `#09090B`; owl glyph cold open | GPUI blue `#3A85F7` signal on `#1C1C1E`; wordmark-text cold open (no owl: Inkuno has none) |
 | Real SVG marks (`hoocode.svg`, `symbol.svg`, `icon.svg`) | Placeholder type + diamond (§5) until Inkuno marks land |
 | Agent draft → human accept (tension → release) | File-on-disk continuity: editor → Finder → Files/iCloud → editor |

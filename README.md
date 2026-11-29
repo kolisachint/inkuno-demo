@@ -6,7 +6,7 @@ Plain Files starts where writing starts: in a calm WYSIWYG Markdown editor. Head
 
 Keep that folder in Files, iCloud Drive, git, or another sync tool you trust. There is no proprietary document format and no required sync service. On macOS, Plain Files is designed to feel at home alongside the folders you already use; iOS remains a developer-only build from source.
 
-The app lives at [github.com/kolisachint/inkuno](https://github.com/kolisachint/inkuno). **This repo holds the Plain Files demo assets**: the real Mac editor capture, the 60 s trailer, the 30 s cutdown, and the 15 s teaser (see [Demo pipeline](#demo-pipeline) below).
+The app lives at [github.com/kolisachint/inkuno](https://github.com/kolisachint/inkuno). **Inkuno** is the product; **Plain Files** is this launch-film concept, not the product name. This repo holds the Plain Files demo assets (see [Demo pipeline](#demo-pipeline) below).
 
 ## Why Plain Files
 
@@ -65,14 +65,16 @@ Inkuno is open source (MIT) and open to contributions: bug reports and small fix
 
 ## Demo pipeline
 
-Everything for the launch films lives in `v2/`; the finished films are committed in `out/v2/`.
+Everything for the launch films lives in `v2/`. Nothing is finished yet: no masters, no final cues — `out/v2/` holds only the previous hoocode take (do not mistake it for Plain Files footage).
 
 | File | What it is |
 |---|---|
-| Trailer render | 60 s, 1920x1080, with score and SFX |
-| Cutdown render | 30 s, 1920x1080 |
-| Teaser renders | 15 s in three aspects (+ poster image) |
-| Demo recording | Real Inkuno Mac window capture, 4K/30 master |
+| Real captures | `tmp/capture/mac/`: four unedited Mac captures (`01-wysiwyg-table.png`, `02-finder-and-editor.png`, `03-saved-versions.png`, `04-vault-take.mp4`); see its README for the shot list and gaps vs the film plan |
+| Concept comps | `tmp/preview/v2/`: four Pillow-rendered concept plates for review — not product footage, not film renders |
+| Trailer plan | 60 s, 1920x1080 (`v2/trailer-60.md`); score deferred — `v2/score.md` and `v2/music/score.py` unchanged pending visual review |
+| Cutdown plan | 30 s, 1920x1080 (`v2/cutdown-30.md`) |
+| Teaser plan | 15 s in three aspects (`v2/teaser-15.md`, `teaser/brief.md`) |
+| Masters | Pending: no 4K/30 master, no final cues yet |
 
 Pipeline (each step has a README in its folder):
 

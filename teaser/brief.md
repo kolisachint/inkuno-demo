@@ -1,4 +1,4 @@
-# Inkuno teaser, 15 s (Huashu Motion) — retheme plan (docs only, not yet rendered)
+# Inkuno teaser, 15 s — Plain Files retheme plan (docs only, not yet rendered)
 
 ## Format
 - Primary: 1080 x 1920 vertical, 30 fps, exactly 15.0 s, no soundtrack.
@@ -7,32 +7,29 @@
 
 ## Brand rules
 - Follow `v2/FOOTAGE.md`: product footage must be real app captures; mocks are forbidden.
-- Real footage crops of the editor are allowed: the teaser cuts crops of the recorded Inkuno
-  window (title styling on, checklist rendering, pending card) per `v2/teaser-15.md` §3. Never
-  mock a terminal, a shell prompt or CLI output the app did not print; type only the exact
-  `inkuno` command lines from the brand install list.
-- Wordmark: `inkuno`, lowercase, Inter 800, `#FAF7F2`; amber diamond over the dotted `i`.
-- Colours: background `#1C1917`, ink `#FAF7F2`, muted `#A8A29E`, accent `#E9A23B`, rule `#44403C`,
-  title gradient `#E9A23B` to `#C2707E` (tagline/lockup only).
-- Type: Inter for the name, version, tagline and install command (mono for the install command:
-  JetBrains Mono, OFL); Inter 800/900 for the headline words.
-- Copy: name `inkuno`, version `v0.0.19`, tagline "You + Agents, nothing applied without your
-  say-so.", beats "Write. Ask. Approve. Keep.", promise "nothing applied without your say-so.".
+- Use only the capture plan in `v2/teaser-15.md` §3: editor → Finder → Files/iCloud → editor. Never mock a terminal, shell prompt, or unavailable iOS Inkuno app.
+- Product name: `inkuno`, lowercase, Inter 800. **Plain Files** is this film concept, not the product name.
+- Colours use the GPUI Dark palette only: background `#1C1C1E`, ink `#E6E6E6`, muted `#737477`, signal `#3A85F7`, rule `#38393B`, and the permitted lockup gradient `#3A85F7` to `#8AB4F8`.
+- Type: Inter for the name, version, tagline and headings; JetBrains Mono for the install command. Inter 800/900 for beat words.
+- Copy: name `inkuno`, version `v0.0.19`, tagline "Your words stay yours.", beats "Write. Save. Sync. Yours.", supporting line "A fast, minimal note-taking app.".
 
 ## Beats
 | Time | Beat | Content |
 |---|---|---|
-| 0.0 - 3.0 s | Wordmark | `inkuno` types in beside the amber diamond; tagline rises under it. Frame 0 already shows the wordmark dimmed (poster). |
-| 3.0 - 7.0 s | Kinetic beats | "Write." (3.0), "Ask." (4.33), "Approve." (5.66). Each punches in from 1.34x scale and hard-cuts out. Full stop in amber. |
-| 7.0 - 11.0 s | Editor crops | styled title + checklist crop, pending-card crop with the `accept` chip; real footage only, no mock UI. |
-| 11.0 - 15.0 s | Closer | Wordmark; `inkuno v0.0.19`; tagline; install box with the command typed out; keep line. Hold to 15.0. |
+| 0.0 - 1.0 s | Wordmark | `inkuno` sits on the GPUI Dark field; blue diamond is dim at frame 0 and lights at 0.5 s. |
+| 1.0 - 3.0 s | Write | Real Inkuno editor: type `# Trip plan`, a bold line and table cells; styles render live. |
+| 3.0 - 5.0 s | Save | Reveal `Notes/Trip plan.md` in Finder and its ordinary Markdown source. |
+| 5.0 - 7.0 s | Sync | Match the Mac iCloud Drive folder to iPhone Files; this is dev-only Files footage, not a shipped iOS app. |
+| 7.0 - 9.0 s | Yours | Reopen the same file in Inkuno; styled content and table match. |
+| 9.0 - 11.0 s | Spark | Brand diamond and arcs; tagline rises. |
+| 11.0 - 15.0 s | Closer | Wordmark, supporting line, `inkuno v0.0.19`, and the install command. Hold to 15.0. |
 
-Install command (typed in the box, 12.95 - 13.85 s):
+Install command (typed in the box, 12.0 - 12.9 s):
 ```
 $ cargo install --path crates/inkuno --locked
 ```
 
 ## Out of scope
-- No music or sound effects (the brief does not ask for them). Add with `om sound` if wanted.
+- No music or sound effects in this brief; visual timing is deferred from the unchanged score pending visual review.
 - No narration.
-- No terminal mock-ups: footage crops come from the recorded Inkuno window, not from a TUI.
+- No terminal mock-ups: footage is the recorded Inkuno window, Finder, and dev-only Files/iCloud capture.

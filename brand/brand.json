@@ -21,7 +21,8 @@
     "open https://github.com/kolisachint/inkuno/releases/latest/download/inkuno-macos.dmg",
     "cargo install --path crates/inkuno --locked"
   ],
-  "name": "Plain Files",
+  "name": "inkuno",
+  "concept": "Plain Files",
   "tagline": "Your words stay yours",
   "version": "0.0.19"
 }

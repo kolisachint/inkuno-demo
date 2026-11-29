@@ -2,7 +2,9 @@
 
 1920x1080, 30 fps, 120 BPM, 30 bars (2.0 s each). Keep the existing grid, camera language, delivery and GPUI Dark palette. Real Mac GPUI window capture at 4K/30; iPhone Files is a separate dev-only capture. Docs-only plan; regenerate cues and edits from the new take. See `direction.md` §1 for the four beats and proof.
 
-**Status:** Plain Files refilm plan (2026-11-29); no render. Picture duration remains exactly 60 seconds. `score.md` and `music/score.py` are deliberately unchanged pending visual review.
+> **Score deferred:** `v2/score.md` and `v2/music/score.py` are deliberately unchanged pending visual review. The card grid below re-times picture beats (24–40 s) against the old tick map — do not re-derive cues or edit score files until the new footage lands.
+
+**Status:** Plain Files refilm plan (2026-11-29); no render. Picture duration remains exactly 60 seconds.
 
 ## Story / timing grid
 

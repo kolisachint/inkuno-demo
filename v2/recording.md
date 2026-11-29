@@ -5,8 +5,9 @@
 > The asciinema/xterm.js/VHS pipeline (§3) and the hoocode scenario (§1–§2, TodoWrite /
 > clearance cards / red fail / LANDED) are the **stale reference take**: timing grids and camera
 > math are unchanged, but every product string, cue name and colour token is Inkuno's. The live
-> Inkuno scenario is the Trip-plan sketch in `v2/recording/scenario.json` (Write → Ask →
-> Approve → Keep); `v2/recording/cues.json` is re-derived from the Mac take. The iOS showcase
+> Inkuno scenario is the Trip-plan sketch in `v2/recording/scenario.json` (Write → Save →
+> Sync → Yours); `v2/recording/cues.json` is re-derived from the Mac take. The mock flow
+> (`recording/run-mock.sh`) is v1-only and does not run this scenario. The iOS showcase
 > (§6) is **dev-only**: dev signing, Files sync — not a shipped client.
 
 
