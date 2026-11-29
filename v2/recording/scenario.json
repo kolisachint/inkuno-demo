@@ -1,1 +1,32 @@
-{"description": "Inkuno retheme sketch (NOT YET RECORDED): the agent works a Trip plan note through the `inkuno` CLI in a demo vault. It creates the note, reads it back for the edit token, appends a checklist, proposes a full text with `inkuno write` (the changes wait as pending), adds a `<!-- comment: ... -->` on one passage, then the human accepts in the Inkuno window and the agent saves a version. No TodoWrite, no clearance cards, no failing run, no LANDED line: the beats are Write (styled typing), Ask (CLI draft), Approve (pending accept), Keep (rev save + git sync). Cue sketch for the future take: TITLE (note title styled), STYLED (checklist renders), DRAFT (pending card appears), COMMENT (comment markup lands), ACCEPT (human accepts in-window), KEPT (rev save + summary). Run by demo/run-mock.sh; format follows scripts/demo/demo.json. Mac-capture take (4K/30 GPUI Dark window; cues.json re-derived from this take). iOS showcase is dev-only (dev signing, Files sync).", "llm": [{"text": "Trip plan note: I'll create it, then build the packing list with the CLI.", "tool_calls": [{"arguments": {"command": "inkuno new \"Trip plan\" --text \"# Trip plan\n\n## Packing list\""}, "id": "call_shell_1", "name": "Shell"}]}, {"text": "Reading it back for the token the writes need.", "tool_calls": [{"arguments": {"command": "inkuno read \"Trip plan\" --json"}, "id": "call_shell_2", "name": "Shell"}]}, {"text": "Appending the checklist under the packing list.", "tool_calls": [{"arguments": {"command": "inkuno append \"Trip plan\" --under \"Packing list\" --text \"- [ ] book trains\n- [ ] confirm dates\" --token <token>"}, "id": "call_shell_3", "name": "Shell"}]}, {"text": "Proposing the full text with sources; it will wait as pending until accepted.", "tool_calls": [{"arguments": {"command": "inkuno write \"Trip plan\" --author agent --text \"# Trip plan\n\n## Packing list\n\n- [x] book trains (12 June, from the timetable)\n- [ ] confirm dates\" --token <token>"}, "id": "call_shell_4", "name": "Shell"}]}, {"text": "Adding a comment on the date passage for the human.", "tool_calls": [{"arguments": {"command": "inkuno comment \"Trip plan\" --passage \"12 June\" --text \"confirm dates\""}, "id": "call_shell_5", "name": "Shell"}], "delay_s": 2.5}, {"text": "Accepted in Inkuno: the note took the draft, the comment resolved. Saving a version.", "tool_calls": [{"arguments": {"command": "inkuno rev save \"Trip plan\" -m \"packing list with dates\""}, "id": "call_shell_6", "name": "Shell"}]}, {"text": "Kept: `rev 3 saved`, working tree clean under git. The file on disk is plain Markdown; nothing applied without your say-so.", "delay_s": 1.0}], "model": {"id": "scripted-demo", "name": "Scripted demo model", "provider": "demo"}, "prepare": [["inkuno", "vault", "/tmp/inkuno-demo-vault"]]}
+{
+  "description": "Plain Files refilm sketch: a person writes a trip note in Inkuno, then follows the same plain Markdown file through Finder and Files/iCloud. The editor is the first image. No agent, CLI, approval, or versioning story.",
+  "model": {"id": "scripted-demo", "name": "Scripted demo model", "provider": "demo"},
+  "prepare": [["inkuno", "vault", "/tmp/inkuno-demo-vault"]],
+  "beats": [
+    {
+      "name": "Write",
+      "screen": "Real Inkuno GPUI WYSIWYG editor on Mac. Type a styled Markdown heading, bold line, and a table with wrapped cells; keep the cursor and live styling visible.",
+      "text": "# Trip plan\n\n**June in Kyoto**\n\n| Day | Plan | Notes |\n| --- | --- | --- |\n| Mon | Arrive | Check in |\n| Tue | Walk | Bring a map |"
+    },
+    {
+      "name": "Save",
+      "screen": "Save the note in the user-chosen Notes vault. Finder shows Notes/Trip plan.md, including the .md extension. Quick Look or a plain-text view shows the Markdown source. Open the same file back in Inkuno; do not export or convert it.",
+      "path": "Notes/Trip plan.md"
+    },
+    {
+      "name": "Sync",
+      "screen": "Show Notes under iCloud Drive in Mac Finder, then the same Notes folder and Trip plan.md in iPhone Files. Show the sync indicator settle. This is a dev-only Files/iCloud showcase, not a shipped iOS Inkuno client.",
+      "path": "iCloud Drive/Notes/Trip plan.md"
+    },
+    {
+      "name": "Yours",
+      "screen": "Return to Inkuno and reopen the same Markdown file. The styled heading, prose, and table match. End on the words: Your words stay yours.",
+      "tagline": "Your words stay yours."
+    }
+  ],
+  "capture": {
+    "mac": "Real GPUI window capture, 3840x2160 at 30 fps, Inkuno v0.0.19, GPUI Dark #1C1C1E.",
+    "ios": "Dev-only iPhone Files/iCloud capture; do not imply a shipped iOS app.",
+    "palette": ["#3A85F7", "rgba(58,133,247,0.15)", "rgba(58,133,247,0.40)", "#1C1C1E", "#38393B", "#E6E6E6", "#737477"]
+  }
+}
