@@ -6,6 +6,7 @@
 - No "Made with huashu-motion" line (`data-om-signature="off"`).
 
 ## Brand rules
+- Follow `v2/FOOTAGE.md`: product footage must be real app captures; mocks are forbidden.
 - Real footage crops of the editor are allowed: the teaser cuts crops of the recorded Inkuno
   window (title styling on, checklist rendering, pending card) per `v2/teaser-15.md` §3. Never
   mock a terminal, a shell prompt or CLI output the app did not print; type only the exact

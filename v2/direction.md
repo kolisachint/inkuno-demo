@@ -100,7 +100,8 @@ below y=1500 (platform UI), side margins 72 px.
 Inkuno ships no SVG lockup in this branch, so there is nothing to copy into `v2/assets/brand/`
 yet. Until the marks land, build the end card from type and shapes only — never reuse
 `hoocode.svg`, `symbol.svg`, `icon.svg`, `wordmark.svg`, `favicon.svg`, the owl (`tui/owl.txt`) or
-any `-light`/`explore` study from the hoocode take.
+any `-light`/`explore` study from the hoocode take. Follow the standing real-app footage rule in
+[`FOOTAGE.md`](FOOTAGE.md).
 
 | Placeholder | Used in | How |
 |---|---|---|
