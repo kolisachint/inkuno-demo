@@ -1,42 +1,32 @@
 # Inkuno launch films v2: creative direction
 
-Status: Inkuno retheme plan for implementers (2026-11-29). Docs only; nothing here is rendered.
-The hoocode take (`out/v2/hoocode-v2-4k.mp4`, `v2/recording/cues.json`) is **stale reference**:
-timing grids, camera math and pipeline order below are unchanged, but every product string,
-verb, cue name and colour token is Inkuno's. Re-record the Inkuno take, regenerate
-`v2/recording/cues.json`, then regenerate each film's `edit.json`/`events.json` from it.
+Status: Plain Files refilm plan for implementers (2026-11-29). Docs only; nothing here is rendered.
+The prior agent/approval take is **stale reference**. Keep film lengths, timing grids, camera
+math, and palette, but recapture the Plain Files story, regenerate `v2/recording/cues.json`, then
+regenerate each film's `edit.json`/`events.json` from it.
 Product: `inkuno` v0.0.19 (first release), a fast, minimal note-taking app. Written in Rust with GPUI.
 Companion docs: `trailer-60.md`, `cutdown-30.md`, `teaser-15.md`, `score.md`, `recording.md`.
 
 ## 1. The idea
 
-**Write. Ask. Approve. Keep.**
+**Plain Files. Your words stay yours.**
 
-Four beats, four bars, four acts. The film leads with the editor first: a WYSIWYG Markdown
-note that styles itself — the title grows, `- [ ]` renders a checklist, table cells wrap and
-`Tab` moves between them — while the file on disk stays plain Markdown (CommonMark + GFM,
-`docs/user/src/writing.md`). Then the collaboration: an agent drafts with the CLI, its changes
-wait beside the note, and the plain files keep everything.
+The film opens in the WYSIWYG editor: styled typing, a title that grows from `#`, bold text,
+and a table whose cells wrap as you type. Then pull back to reveal the ordinary `.md` file in a
+folder you chose. Finder and Files show the same vault; iCloud keeps it in sync. Inkuno is the
+pleasant way to write, not a new container for your words. No account, proprietary format, or
+lock-in is part of this story.
 
-| Beat | What the viewer sees on screen (real Inkuno string/behaviour) | Source |
+| Beat | What the viewer sees on screen | Source / proof |
 |---|---|---|
-| Write. | styled typing: the first line becomes the note title, `- [ ]` renders a checklist, `**bold**` renders inline; the file on disk stays plain Markdown | `docs/user/src/writing.md`, Inkuno `README.md` ("Styled as you type") |
-| Ask. | agent CLI draft: `inkuno write <note> --author NAME --text … --token T` proposes the note's full new text | `docs/user/src/agents.md` ("`inkuno write` … proposes the note's full new text") |
-| Approve. | pending changes wait beside the note until you accept or reject them; a review comment reads `<!-- comment: … -->` (hidden on GitHub) | `agents.md` ("Pending changes"), `docs/user/src/comments.md` |
-| Keep. | plain `.md` files in a folder you choose; `inkuno rev save`, versions list, sync with git or a cloud folder | `docs/user/src/vault.md`, `sync.md`, `agents.md` (`rev save/list/show/diff`) |
+| Write. | WYSIWYG editor; styled title, bold and a table being typed. The document remains Markdown. | `docs/user/src/writing.md`; CommonMark + GFM |
+| Save. | Finder reveals `Trip plan.md` inside the user's `Notes` vault; show the ordinary file on disk. | `docs/user/src/vault.md` |
+| Sync. | The `Notes` vault appears in iCloud Drive/Files on Mac and iPhone; a file's sync indicator settles. iOS is a dev-only showcase, not a shipped client. | `docs/user/src/sync.md`; dev-signed demo |
+| Yours. | Reopen the same `.md` in Inkuno; finish on “Your words stay yours.” | Markdown file on disk |
 
-The product's own line carries the idea. The tagline (`brand/brand.json` of the Inkuno retheme):
-
-> **You + Agents, nothing applied without your say-so.**
-
-Supporting line: "A fast, minimal note-taking app." (Inkuno `README.md`, line 1 of the description).
-
-Mid-film line (trailer and cutdown): "An agent's edits wait beside the note." (`agents.md`,
-"Pending changes").
-
-Every accept in the footage fires the blue diamond (picture + sound): one node is the agent, one
-is you, and **the spark is your say-so**. The spark fires in full only at the logo moment, so the
-logo pays off what the film showed.
+Product line: **Your words stay yours.** Supporting line: “A fast, minimal note-taking app.”
+The story is editorial and human-scale: show the editor first, then prove the file is ordinary
+and portable. No agents, approval workflow, CLI, or synthetic collaboration beats.
 
 ## 2. Visual language
 
@@ -44,17 +34,16 @@ logo pays off what the film showed.
   30 fps) in the GPUI Dark theme on `#1C1C1E`, so it sits edge to edge in 16:9. This Mac window
   capture replaces the old xterm/VHS terminal grid: no 117x32 geometry, no asciinema/VHS
   pipeline. Text in the wide shot should read about 27 px tall on a 1080p frame.
-- **Punch-ins on the four moments.** Every act has one push-in to a cue (styled title line, CLI
-  draft command, pending-changes card, versions/sync row). The camera moves; the footage pixels
-  are never recoloured.
+- **Punch-ins on the four moments.** Push in on the styled title/table, the `.md` filename in Finder,
+the matching iCloud Drive/Files entry, and the return to the note. The camera moves; footage
+pixels are never recoloured.
 - **Focus brackets.** At each punch-in landing, four blue corner brackets (arms 28 px,
   stroke 3 px, `#3A85F7`, glow `0 0 12px rgba(58,133,247,0.40)`) snap around the cue text. They
-  are the only graphic drawn over the footage apart from the beat plate and accept chips.
+  are the only graphic drawn over the footage apart from the beat plate.
 - **Beat plate.** Big beat (`Write.` etc.), Inter 800, `#E6E6E6`, the full stop in `#3A85F7`.
   Over footage it sits on a plate: `#1C1C1E` at 88% opacity, 1 px `#38393B` border, radius 20 px.
-- **Accept chips.** When pending changes resolve: a chip, `#1C1C1E` fill, 2 px `#38393B` border,
-  radius 12 px, key word in JetBrains Mono 700 `#3A85F7`, label in JetBrains Mono 500 `#737477`
-  (exact card text: `accept`, `reject`, `accept all`).
+- **Filesystem focus.** On Finder/Files reveals, bracket the visible `.md` filename or vault path;
+  no approval chips or agent overlays appear in this concept.
 - **Brand cards** (no footage): `#1C1C1E` field; panel `#1C1C1E`, 1 px `#38393B`, radius 20 px,
   with a blue glow `radial-gradient(circle at 30% 20%, rgba(58,133,247,0.15) 0%, transparent 50%)`.
 - **Colour.** GPUI Dark tokens only, matching the app theme exactly: `#3A85F7` (signal),
@@ -111,7 +100,8 @@ below y=1500 (platform UI), side margins 72 px.
 Inkuno ships no SVG lockup in this branch, so there is nothing to copy into `v2/assets/brand/`
 yet. Until the marks land, build the end card from type and shapes only — never reuse
 `hoocode.svg`, `symbol.svg`, `icon.svg`, `wordmark.svg`, `favicon.svg`, the owl (`tui/owl.txt`) or
-any `-light`/`explore` study from the hoocode take.
+any `-light`/`explore` study from the hoocode take. Follow the standing real-app footage rule in
+[`FOOTAGE.md`](FOOTAGE.md).
 
 | Placeholder | Used in | How |
 |---|---|---|
@@ -134,7 +124,7 @@ the placeholder geometry (sizes, timings) so the edit does not move.
 | `[[Links]]`, tags and daily notes | `README.md` ("Linked notes"), `docs/user/src/links.md`, `daily-notes.md` |
 | Mermaid diagrams in notes; `inkuno render` checks and draws | `README.md` ("More than notes"), `docs/user/src/agents.md` (`render`) |
 | Agents: `inkuno read`, `new`, `edit`, `append`, `write`, `comment` from any shell agent | `docs/user/src/agents.md` (Commands table) |
-| Nothing applied without your say-so: `write` proposes, changes wait until accept/reject | `agents.md` ("Pending changes"), tagline in Inkuno `brand.json` |
+| Your words stay yours: nothing is applied without your say-so — `write` proposes, changes wait until accept/reject | Tagline in Inkuno `brand.json`; `agents.md` ("Pending changes") |
 | Comments are HTML comments GitHub hides; `Ctrl + Shift + M` annotates | `docs/user/src/comments.md` |
 | Versions: `rev save/list/show/diff`; trash keeps deleted notes restorable | `agents.md` (Versions), `docs/user/src/navigation.md` (trash) |
 | Keyboard first: palette `Ctrl + P`, commands `F10`, shortcuts `F1`, all rebindable | `README.md`, `docs/user/src/shortcuts.md` |
@@ -167,13 +157,13 @@ Footage: one Inkuno recording (`recording.md`) feeds every film — a real Mac w
 clip seconds in `v2/recording/cues.json` after recording; `cues.json` is re-derived from the
 Mac take (the old xterm/VHS cue grid is retired).
 
-## 8. hoocode v2 → Inkuno retheme changes
+## 8. Previous take → Plain Files refilm changes
 
-| hoocode v2 | Inkuno retheme (this doc) |
+| Previous take | Plain Files concept (this doc) |
 |---|---|
-| Concept "Plans. Asks. Tests. Lands." (TodoWrite, clearance cards, HIT/exit codes, LANDED) | "Write. Ask. Approve. Keep." (styled typing, CLI draft, pending accept, versions/sync) |
+| Previous-take concept (agent beats: styled typing, CLI draft, pending accept, versions/sync) | "Write. Save. Sync. Yours." (WYSIWYG editor, ordinary `.md` file, Finder/Files/iCloud) |
 | Cyan `#00F0FF` signal on near-black `#09090B`; owl glyph cold open | GPUI blue `#3A85F7` signal on `#1C1C1E`; wordmark-text cold open (no owl: Inkuno has none) |
 | Real SVG marks (`hoocode.svg`, `symbol.svg`, `icon.svg`) | Placeholder type + diamond (§5) until Inkuno marks land |
-| Red test fail → green re-run (tension → release) | Pending draft → accept (tension → release); no red fail beat |
-| Eight/n-odd feature cards about binaries, providers, modes | Cards about files, styling, tables, links, diagrams, agents, pending, versions (§6) |
+| Agent draft → human accept (tension → release) | File-on-disk continuity: editor → Finder → Files/iCloud → editor |
+| Feature cards about binaries, providers, modes | Cards prioritize plain Markdown, WYSIWYG, tables, and the user's folder |
 | D minor → D major score, dark cinematic | D major from bar 1, brighter pad cutoff, shorter gap, major-pentatonic spark (`score.md`) |
