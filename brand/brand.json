@@ -1,18 +1,1 @@
-{
-  "name": "hoocode",
-  "version": "0.2.20",
-  "tagline": "nothing applied without your say-so",
-  "colors": {
-    "bg": "#09090B",
-    "ink": "#FAFAFA",
-    "muted": "#A1A1AA",
-    "accent": "#00F0FF",
-    "rule": "#27272A",
-    "gradient": ["#5cc8bb", "#9b8cff"]
-  },
-  "install": [
-    "curl -fsSL https://kolisachint.github.io/hoocode/install.sh | sh",
-    "npm i -g hoocode",
-    "pip install hoocode"
-  ]
-}
+{"accent": "#3A85F7", "beat": ["Write.", "Ask.", "Approve.", "Keep."], "colors": {"accent": "#3A85F7", "bg": "#1C1C1E", "gradient": ["#3A85F7", "#8AB4F8"], "ink": "#E6E6E6", "muted": "#737477", "rule": "#38393B"}, "fonts": ["Inter", "JetBrains Mono"], "fonts_license": "SIL Open Font License (OFL)", "install": ["curl -LO https://github.com/kolisachint/inkuno/releases/latest/download/inkuno-linux-x86_64.tar.gz && tar -xzf inkuno-linux-x86_64.tar.gz && sudo install inkuno /usr/local/bin/", "open https://github.com/kolisachint/inkuno/releases/latest/download/inkuno-macos.dmg", "cargo install --path crates/inkuno --locked"], "name": "inkuno", "tagline": "You + Agents, nothing applied without your say-so", "version": "0.0.19"}

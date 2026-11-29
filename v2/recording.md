@@ -1,4 +1,14 @@
-# v2 recording: scenario, VHS settings, cues
+# v2 recording: scenario, Mac capture settings, cues
+
+> Locked direction (2026-11-29, supersedes the hoocode take below): footage is a **real Mac
+> window capture at 4K/30** (Inkuno GPUI window, Dark `#1C1C1E`) — not the terminal/VHS grid.
+> The asciinema/xterm.js/VHS pipeline (§3) and the hoocode scenario (§1–§2, TodoWrite /
+> clearance cards / red fail / LANDED) are the **stale reference take**: timing grids and camera
+> math are unchanged, but every product string, cue name and colour token is Inkuno's. The live
+> Inkuno scenario is the Trip-plan sketch in `v2/recording/scenario.json` (Write → Ask →
+> Approve → Keep); `v2/recording/cues.json` is re-derived from the Mac take. The iOS showcase
+> (§6) is **dev-only**: dev signing, Files sync — not a shipped client.
+
 
 One recording feeds all five films. Real `hoocode` binary (v0.2.20), real tool execution in
 `recording/sample-repo` (the `toolbox` crate), scripted mock model (`scripts/tui/mockllm.py` from the
@@ -136,3 +146,11 @@ window's aspect; height = `w` x (16/9) / window aspect.
 Reference geometry from v1 (same grid, so expect within ~1 row): HUD row y≈0.08; clearance card
 y≈0.81–0.97; task panel y≈0.68–0.81 while in flight; plan item text ends x≈0.48; card keys row ends
 x≈0.65; right-aligned step stats start x≈0.82.
+
+## 6. iOS showcase (dev-only full beat)
+
+One full beat-length slot in the recording plan is reserved for the iOS showcase: the same vault
+over Files sync, drives the Ask → Approve arc from the iOS build. **Dev-only**: ad-hoc/dev
+signing on a local device, no TestFlight, no App Store — it is a showcase of the desktop vault
+syncing through the Files provider, not a shipped client. Do not claim an iOS release in any
+film; the end cards list `Linux x64 · macOS 11+ · MIT · v0.0.19` only.

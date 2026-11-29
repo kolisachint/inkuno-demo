@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Render the HooCode v2 launch score (music on the 120 BPM bar grid + event-driven SFX).
+"""Render the Inkuno v2 launch score (music on the 120 BPM bar grid + event-driven SFX).
+
+Bright retheme of the hoocode take: same 120 BPM grid, same sections, same SFX vocabulary.
+D major from bar 1 (no minor verse), pad cutoffs up ~25-30%, air gaps halved to a 32nd,
+spark motif on the D-major pentatonic (D E F# A B).
 
     python3 v2/music/score.py --film trailer60|cutdown30|teaser15 [--events v2/<film>/events.json]
                               [--out out/v2/audio] [--stems]
@@ -33,80 +37,80 @@ REPO = Path(__file__).resolve().parents[2]
 
 # ----------------------------------------------------------------------------- harmony (§2)
 
-CHORDS = {
-    "Dm9": ([50, 53, 57, 60, 64], 38, [62, 65, 69, 72, 76]),
-    "Bbmaj9": ([46, 50, 53, 57, 60], 34, [58, 62, 65, 69, 72]),
-    "Fmaj9": ([53, 57, 60, 64, 67], 41, [65, 69, 72, 76, 79]),
-    "Csus2": ([48, 50, 55, 60, 62], 36, [60, 62, 67, 72, 74]),
-    "Gm7/Bb": ([46, 50, 53, 55, 62], 34, [58, 62, 65, 67, 74]),
+CHORDS = {  # bright retheme: D major from bar 1 (Ionian); same shapes, major thirds
+    "Dmaj9": ([50, 54, 57, 61, 64], 38, [62, 66, 69, 73, 76]),
+    "Bm9": ([47, 50, 54, 57, 61], 35, [59, 62, 66, 69, 71]),
+    "Gmaj9": ([43, 47, 50, 54, 59], 31, [55, 59, 62, 66, 69]),
+    "Asus2": ([45, 47, 52, 57, 59], 33, [57, 59, 64, 69, 71]),
+    "Em7/G": ([43, 47, 50, 52, 59], 40, [55, 59, 62, 64, 67]),
     "A7sus4": ([45, 50, 52, 55, 64], 33, [57, 62, 64, 67, 76]),
     "A7": ([45, 49, 52, 55, 64], 33, [57, 61, 64, 67, 76]),
     "Dadd9": ([50, 57, 62, 64, 66, 69], 38, [62, 66, 69, 74, 76]),
 }
-D5, F5, A5, C6, D6 = 74, 77, 81, 84, 86  # spark motif: plans, asks, tests, lands, logo
+D5, FS5, A5, B5, D6 = 74, 78, 81, 83, 86  # spark motif: write, ask, approve, keep, logo (D-major pentatonic)
 
 # ----------------------------------------------------------------------------- films (§5)
 # Each bar: (section, chord or [(beat, chord), ...], options). Bar N starts at offset + (N-1)*BAR.
 
 RISE_CH = [(0, "A7sus4"), (2, "A7")]
-FEAT = ["Dm9", "Bbmaj9", "Fmaj9", "Csus2"]
+FEAT = ["Dmaj9", "Bm9", "Gmaj9", "Asus2"]
 
 FILMS = {
     "trailer60": dict(
         length=60.0, offset=0.0, pickup=None, fade=(58.5, 59.95),
         bars=[
-            ("INTRO", "Dm9", {}),
-            ("TYPE", "Dm9", {}),
-            ("PLANS", "Dm9", {"motif": [(0, D5, "bell")]}),
-            ("PLANS", "Bbmaj9", {}),
-            ("ASKS", "Fmaj9", {"motif": [(0, F5, "bell")]}),
-            ("ASKS", "Csus2", {}),
-            ("ASKS", "Dm9", {}),
-            ("ASKS", "Bbmaj9", {"fill": True}),
-            ("RED", "Gm7/Bb", {"motif": [(0, A5, "red")]}),
-            ("RED", "Gm7/Bb", {}),
+            ("INTRO", "Dmaj9", {}),
+            ("TYPE", "Dmaj9", {}),
+            ("PLANS", "Dmaj9", {"motif": [(0, D5, "bell")]}),
+            ("PLANS", "Bm9", {}),
+            ("ASKS", "Gmaj9", {"motif": [(0, FS5, "bell")]}),
+            ("ASKS", "Asus2", {}),
+            ("ASKS", "Dmaj9", {}),
+            ("ASKS", "Bm9", {"fill": True}),
+            ("RED", "Em7/G", {"motif": [(0, A5, "red")]}),
+            ("RED", "Em7/G", {}),
             ("RISE", RISE_CH, {"roll": "full"}),
-            ("DROP", "Dm9", {}),
-            ("DROP", "Bbmaj9", {}),
-            ("DROP", "Fmaj9", {"motif": [(0, C6, "bell")]}),
-            ("BREATH", "Csus2", {}),
-            ("BREATH", "Bbmaj9", {"motif": [(0, D5, "dry"), (1, F5, "dry"), (2, A5, "dry"), (3, C6, "dry")]}),
+            ("DROP", "Dmaj9", {}),
+            ("DROP", "Bm9", {}),
+            ("DROP", "Gmaj9", {"motif": [(0, B5, "bell")]}),
+            ("BREATH", "Asus2", {}),
+            ("BREATH", "Bm9", {"motif": [(0, D5, "dry"), (1, FS5, "dry"), (2, A5, "dry"), (3, B5, "dry")]}),
         ] + [("FEATURES", c, {}) for c in FEAT * 2] + [
-            ("LOCKUP", "Dm9", {}),
-            ("LOCKUP", "Bbmaj9", {}),
-            ("INSTALL", "Fmaj9", {}),
-            ("INSTALL", "Csus2", {}),
+            ("LOCKUP", "Dmaj9", {}),
+            ("LOCKUP", "Bm9", {}),
+            ("INSTALL", "Gmaj9", {}),
+            ("INSTALL", "Asus2", {}),
             ("END", "Dadd9", {}),
             ("END", "Dadd9", {}),
         ]),
     "cutdown30": dict(
         length=30.0, offset=0.0, pickup=None, fade=(28.5, 29.95),
         bars=[
-            ("OPEN", "Dm9", {}),
-            ("PLANS", "Dm9", {"motif": [(0, D5, "bell")]}),
-            ("PLANS", "Bbmaj9", {}),
-            ("ASKS", "Fmaj9", {"motif": [(0, F5, "bell")]}),
+            ("OPEN", "Dmaj9", {}),
+            ("PLANS", "Dmaj9", {"motif": [(0, D5, "bell")]}),
+            ("PLANS", "Bm9", {}),
+            ("ASKS", "Gmaj9", {"motif": [(0, FS5, "bell")]}),
             ("RISE", RISE_CH, {"roll": "half", "asks_head": True, "riser_from": 2}),
-            ("DROP", "Dm9", {"motif": [(0, A5, "bell")]}),
-            ("DROP", "Bbmaj9", {"motif": [(0, C6, "bell")]}),
-            ("BREATH", "Csus2", {}),
-            ("FEATURES", "Dm9", {}),
-            ("FEATURES", "Bbmaj9", {}),
-            ("FEATURES", "Csus2", {}),
-            ("LOCKUP", "Dm9", {}),
-            ("LOCKUP", "Bbmaj9", {}),
+            ("DROP", "Dmaj9", {"motif": [(0, A5, "bell")]}),
+            ("DROP", "Bm9", {"motif": [(0, B5, "bell")]}),
+            ("BREATH", "Asus2", {}),
+            ("FEATURES", "Dmaj9", {}),
+            ("FEATURES", "Bm9", {}),
+            ("FEATURES", "Asus2", {}),
+            ("LOCKUP", "Dmaj9", {}),
+            ("LOCKUP", "Bm9", {}),
             ("END", "Dadd9", {}),
             ("END", "Dadd9", {}),
         ]),
     "teaser15": dict(
-        length=15.0, offset=1.0, pickup="Dm9", fade=(13.5, 14.95),
+        length=15.0, offset=1.0, pickup="Dmaj9", fade=(13.5, 14.95),
         bars=[
-            ("PLANS", "Dm9", {"motif": [(0, D5, "bell")]}),
-            ("ASKS", "Bbmaj9", {"motif": [(0, F5, "bell")], "asks_full": True}),
+            ("PLANS", "Dmaj9", {"motif": [(0, D5, "bell")]}),
+            ("ASKS", "Bm9", {"motif": [(0, FS5, "bell")], "asks_full": True}),
             ("RISE", RISE_CH, {"motif": [(0, A5, "bell")], "roll": "half"}),
-            ("DROP", "Dm9", {"motif": [(0, C6, "bell")]}),
-            ("BREATH", "Bbmaj9", {}),
-            ("LOCKUP", [(0, "Fmaj9"), (2, "Csus2")], {}),
+            ("DROP", "Dmaj9", {"motif": [(0, B5, "bell")]}),
+            ("BREATH", "Bm9", {}),
+            ("LOCKUP", [(0, "Gmaj9"), (2, "Asus2")], {}),
             ("END", "Dadd9", {}),
         ]),
 }
@@ -234,7 +238,7 @@ def arrange(film):
                     elif s % 2 == 1:
                         A.hat.append((st(s), 0.25 * vel, False))
 
-        def roll(kind, gap_at=15.0):
+        def roll(kind, gap_at=15.5):  # bright retheme: shorter air gap (a 32nd)
             hits = []
             if kind == "full":
                 hits += [0, 2, 4, 6]
@@ -245,30 +249,30 @@ def arrange(film):
                 x = j / max(n - 1, 1)
                 A.clap.append((st(s), 0.3 + 0.7 * x, 1000.0 + 2500.0 * x))
 
-        def gap():
-            A.gaps.append((st(15), t0 + BAR))
+        def gap():  # bright retheme: gap is the last 32nd, not the last 16th
+            A.gaps.append((st(15.5), t0 + BAR))
 
         if sec == "INTRO":
-            A.padfc.append((t0, t0 + BAR, 500, 1100))
+            A.padfc.append((t0, t0 + BAR, 600, 1300))
             A.padfade.append((t0, 1.5))
         elif sec == "OPEN":
-            A.padfc.append((t0, t0 + BAR, 600, 1100))
+            A.padfc.append((t0, t0 + BAR, 700, 1300))
             A.padfade.append((t0, 0.5))
             bass_pedal(base=150, env=120, vel=0.5)
             A.riser.append((t0 + 2 * BEAT, t0 + BAR, 1.0))
         elif sec == "TYPE":
-            A.padfc.append((t0, t0 + BAR, 1100, 1100))
+            A.padfc.append((t0, t0 + BAR, 1300, 1300))
             bass_pedal(base=150, env=120, vel=0.5)
             A.riser.append((t0, t0 + BAR, 1.0))
         elif sec == "PLANS":
-            A.padfc.append((t0, t0 + BAR, 1400, 1400))
+            A.padfc.append((t0, t0 + BAR, 1800, 1800))
             if first:
                 A.sub.append((t0, 1.0))
             A.kick += [(st(s), 1.0) for s in (0, 8)]
             bass_pulse(220, 900)
             arp(0.6)
         elif sec == "ASKS":
-            f0 = 1400 + 400 * k / nrun
+            f0 = 1800 + 400 * k / nrun
             A.padfc.append((t0, t0 + BAR, f0, f0 + 400 / nrun))
             for s in (0, 4, 8, 12):
                 if o.get("asks_full") or half(s) or s in (0, 8):
@@ -283,24 +287,24 @@ def arrange(film):
                 for j, s in enumerate((12, 13, 14, 15)):
                     A.clap.append((st(s), 0.45 + 0.15 * j, 1200.0 + 300 * j))
         elif sec == "RED":
-            A.padfc.append((t0, t0 + BAR, 800, 800))
+            A.padfc.append((t0, t0 + BAR, 1100, 1100))  # brighter RED
             bass_pedal(base=150, env=0, vel=1.0, lfo=(4.0, 120.0))
             hats("16", 0.3)
             rng = np.random.default_rng([SEED, 4, i])
             pos = np.sort(rng.choice(32, 6, replace=False))
             A.glitch += [(t0 + p * STEP / 2, int(rng.integers(1 << 30))) for p in pos]
         elif sec == "RISE":
-            A.padfc.append((t0, t0 + BAR, 1500, 2600))
+            A.padfc.append((t0, t0 + BAR, 1800, 3000))
             if o.get("asks_head"):
                 A.kick += [(st(0), 1.0), (st(4), 1.0)]
                 A.clap.append((st(4), 0.9, 1200.0))
                 hats("OFF8", 1.0, 0, 8)
             bass_pulse(260, 1100, chord_fn=lambda s: chord_at(chords, s / 4), upto=15)
             roll(o.get("roll", "full"))
-            A.riser.append((t0 + o.get("riser_from", 0) * BEAT, st(15), 1.0))
+            A.riser.append((t0 + o.get("riser_from", 0) * BEAT, st(15.5), 1.0))
             gap()
         elif sec == "DROP":
-            A.padfc.append((t0, t0 + BAR, 2200, 2200))
+            A.padfc.append((t0, t0 + BAR, 2600, 2600))
             if first:
                 A.sub.append((t0, 1.0))
             A.kick += [(st(s), 1.0) for s in (0, 4, 8, 12)]
@@ -310,13 +314,13 @@ def arrange(film):
             arp(1.0)
             A.pluck += [(t, m + 12, v * 0.4, fc) for t, m, v, fc in A.pluck[-8:]]  # octave lift
         elif sec == "BREATH":
-            A.padfc.append((t0, t0 + BAR, 1400, 1400))
+            A.padfc.append((t0, t0 + BAR, 1800, 1800))
             bass_pedal(base=240, env=200, vel=0.75)
             if last:
                 A.riser.append((t0 + 3 * BEAT, t0 + BAR, 0.6))
         elif sec == "FEATURES":
             second = nrun >= 4 and k >= nrun // 2
-            f = 1700 if not second else 2000
+            f = 2000 if not second else 2300
             A.padfc.append((t0, t0 + BAR, f, f))
             A.kick += [(st(0), 1.0), (st(8), 1.0), (st(11), 0.8)]
             A.clap += [(st(s), 0.95, 1200.0) for s in (4, 12)]
@@ -325,24 +329,24 @@ def arrange(film):
             if last:
                 hats("OFF8G", 1.0, 0, 8)
                 roll("half")
-                A.riser.append((t0, st(15), 1.0))
+                A.riser.append((t0, st(15.5), 1.0))
                 gap()
             else:
                 hats("OFF8G", 1.1 if second else 1.0)
             arp(1.0 if second else 0.9)
         elif sec == "LOCKUP":
-            A.padfc.append((t0, t0 + BAR, 2200, 2200))
+            A.padfc.append((t0, t0 + BAR, 2600, 2600))
             A.kick.append((t0, 1.0))
             bass_pedal(base=260, env=300, vel=0.85)
             arp(1.0, sparse=True)
         elif sec == "INSTALL":
-            A.padfc.append((t0, t0 + BAR, 1400, 1400))
+            A.padfc.append((t0, t0 + BAR, 1800, 1800))
             bass_pedal(base=220, env=200, vel=0.75)
             for e in range(8):
                 x = (k * 8 + e) / (nrun * 8 - 1)
                 c = chord_at(chords, e / 2)
                 A.pluck.append((t0 + e * 2 * STEP, CHORDS[c][2][ARP_IDX[e]], ARP_VEL[e] * 0.4,
-                                5000.0 - 2500.0 * x))
+                                5500.0 - 3500.0 * x))
             if first:
                 hats("OFF8", 0.5)
         elif sec == "END":
