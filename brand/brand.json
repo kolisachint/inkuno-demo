@@ -1,1 +1,27 @@
-{"accent": "#3A85F7", "beat": ["Write.", "Ask.", "Approve.", "Keep."], "colors": {"accent": "#3A85F7", "bg": "#1C1C1E", "gradient": ["#3A85F7", "#8AB4F8"], "ink": "#E6E6E6", "muted": "#737477", "rule": "#38393B"}, "fonts": ["Inter", "JetBrains Mono"], "fonts_license": "SIL Open Font License (OFL)", "install": ["curl -LO https://github.com/kolisachint/inkuno/releases/latest/download/inkuno-linux-x86_64.tar.gz && tar -xzf inkuno-linux-x86_64.tar.gz && sudo install inkuno /usr/local/bin/", "open https://github.com/kolisachint/inkuno/releases/latest/download/inkuno-macos.dmg", "cargo install --path crates/inkuno --locked"], "name": "inkuno", "tagline": "You + Agents, nothing applied without your say-so", "version": "0.0.19"}
+{
+  "accent": "#3A85F7",
+  "beat": [
+    "Write as you see it.",
+    "Keep a .md file.",
+    "Sync your folder.",
+    "Review suggestions."
+  ],
+  "colors": {
+    "accent": "#3A85F7",
+    "bg": "#1C1C1E",
+    "gradient": ["#3A85F7", "#8AB4F8"],
+    "ink": "#E6E6E6",
+    "muted": "#737477",
+    "rule": "#38393B"
+  },
+  "fonts": ["Inter", "JetBrains Mono"],
+  "fonts_license": "SIL Open Font License (OFL)",
+  "install": [
+    "curl -LO https://github.com/kolisachint/inkuno/releases/latest/download/inkuno-linux-x86_64.tar.gz && tar -xzf inkuno-linux-x86_64.tar.gz && sudo install inkuno /usr/local/bin/",
+    "open https://github.com/kolisachint/inkuno/releases/latest/download/inkuno-macos.dmg",
+    "cargo install --path crates/inkuno --locked"
+  ],
+  "name": "Plain Files",
+  "tagline": "Your words stay yours",
+  "version": "0.0.19"
+}

@@ -1,33 +1,35 @@
-# Inkuno — You + Agents, nothing applied without your say-so
+# Plain Files — Your words stay yours
 
-**Write. Ask. Approve. Keep.**
+**Write as you see it. Keep a `.md` file. Sync your folder. Review suggestions.**
 
-Inkuno is a fast, minimal note-taking app: notes are plain Markdown files in a folder you choose, styled as you type — headings grow, bold and italics render, tables behave (cells wrap, `Tab` moves between them, spreadsheet paste just works), and the file on disk stays plain Markdown (CommonMark + GitHub Flavored Markdown).
+Plain Files starts where writing starts: in a calm WYSIWYG Markdown editor. Headings grow, bold and italics render, and tables behave while you type. Then comes the important part: the document is a plain Markdown file in a folder you choose, readable in any editor and not trapped in an app.
 
-And when an agent helps — drafting, restructuring, drawing a diagram — its edits wait beside your note until you accept or reject them: You + Agents, nothing applied without your say-so.
+Keep that folder in Files, iCloud Drive, git, or another sync tool you trust. There is no proprietary document format and no required sync service. On macOS, Plain Files is designed to feel at home alongside the folders you already use; iOS remains a developer-only build from source.
 
-The app lives at [github.com/kolisachint/inkuno](https://github.com/kolisachint/inkuno). **This repo holds its launch demo assets**: the recorded terminal session, the 60 s trailer, the 30 s cutdown and the 15 s teaser (see [Demo pipeline](#demo-pipeline) below).
+When an agent helps, it leaves a comment or a suggested change for you to review. Accept it, reject it, or keep writing — your file stays yours.
 
-## Why Inkuno
+The app lives at [github.com/kolisachint/inkuno](https://github.com/kolisachint/inkuno). **This repo holds the Plain Files demo assets**: the recorded terminal session, the 60 s trailer, the 30 s cutdown, and the 15 s teaser (see [Demo pipeline](#demo-pipeline) below).
 
-- **Fast.** The window opens in about 75 ms. A keystroke costs about a millisecond, even in a 5,000-line note.
-- **Markdown WYSIWYG.** Headings grow, bold and italics render, the line you are editing shows its Markdown. The file on disk stays plain Markdown: CommonMark + GitHub Flavored Markdown, so every note reads the same on github.com.
-- **Tables that behave.** Cells wrap, `Tab` moves between them, pasting from a spreadsheet just works.
-- **Pictures and highlights, still plain text.** Images as HTML, underline with `<u>`, colour with `<mark>` — every other app keeps showing the text.
-- **Comments that stay plain.** A comment is an HTML comment (`the text<!-- comment: the comment -->`), which GitHub hides. Review threads live in the note, not in a sidecar database.
-- **Open formats.** One `.md` file per note, trash in `.trash`, versions in `.inkuno/revisions/`, pending agent edits in `.inkuno/pending`. Everything is readable with any editor and syncable with git or a cloud folder — no proprietary store, no sync server.
-- **Mac and Linux today, iOS from source.** macOS 11+ via signed-step-aside DMG (one extra click, see install), ready-made Linux x86_64 binary or `cargo`, iOS builds from source — no App Store build yet.
+## Why Plain Files
+
+- **WYSIWYG first.** Start in the editor: headings grow, bold and italics render, and the Markdown stays understandable when you need to see it.
+- **Files on disk.** One `.md` file per note lives in a folder you choose. Open it elsewhere, move it, back it up, or read it years from now.
+- **Sync on your terms.** Use Files, iCloud Drive, git, or a cloud folder you already trust. Plain Files does not require a proprietary store or sync server.
+- **Tables that behave.** Cells wrap, `Tab` moves between them, and pasting from a spreadsheet just works.
+- **Comments and suggestions.** A comment is an HTML comment (`the text<!-- comment: the comment -->`), which GitHub hides. Agent suggestions wait for your review instead of silently changing the file.
+- **Open formats.** The file on disk is CommonMark + GitHub Flavored Markdown. Images and highlights remain readable markup, not app-only data.
+- **Mac first; iOS for developers.** macOS is the primary experience. iOS builds from source for development; there is no shipped iOS app.
 
 ## Human-agent collaboration
 
-This is the heart of Inkuno: you and your agents share the same notes, and you stay in charge.
+Agents work with the same files you do, but they do not take ownership of them.
 
-1. **Write.** You type; Inkuno autosaves plain Markdown.
-2. **Ask.** Any agent with a shell runs the `inkuno` command on your vault: `inkuno read Plan --json` to read (it keeps a token), `inkuno new` / `edit` / `append` for small writes, `inkuno comment` to annotate (`Ctrl + Shift + M` does the same in the UI), `inkuno render --check` to validate a Mermaid diagram, `inkuno show` to open a note in your window.
-3. **Approve.** A full rewrite goes through `inkuno write`: only the differences land, as pending changes shown green (added) and red struck-through (removed). Put the caret in a change and press `Ctrl + Enter` to accept, `Ctrl + Backspace` (or the palette / right-click menu) to reject. You cannot type inside a pending change until you decide it.
-4. **Keep.** Accept, and the note's history gains automatic revisions. Reject, and the text stays as it was. Conflicts never eat your words: same-line clashes become a `Note (conflict …).md` copy, never `<<<<<<<` markers.
+1. **Write.** You write in the WYSIWYG editor; Plain Files autosaves ordinary Markdown.
+2. **Comment.** An agent can annotate the note with a comment, leaving the context beside the words it is discussing.
+3. **Suggest.** Larger edits appear as reviewable suggestions. Read the proposed change in the document before it becomes part of your file.
+4. **Decide.** Accept what helps or reject it. Your original words remain available until you choose otherwise.
 
-Stale reads are refused (the token no longer matches — the agent re-reads and retries), writes that touch lines you changed are refused or merged, and pending notes refuse a second `write` until you decide. The guide's [Agents page](https://github.com/kolisachint/inkuno/blob/main/docs/user/src/agents.md) documents every command.
+The guide's [Agents page](https://github.com/kolisachint/inkuno/blob/main/docs/user/src/agents.md) documents the available commands.
 
 ## Who it is for
 
@@ -69,10 +71,10 @@ Everything for the launch films lives in `v2/`; the finished films are committed
 
 | File | What it is |
 |---|---|
-| `out/v2/hoocode-trailer-60s.mp4` | 60 s trailer, 1920x1080, with score and SFX |
-| `out/v2/hoocode-trailer-30s.mp4` | 30 s cutdown, 1920x1080 |
-| `out/v2/hoocode-teaser-{9x16,1x1,16x9}.mp4` | 15 s teaser in three aspects (+ `-poster.png`) |
-| `out/v2/hoocode-v2.mp4` | the 1080p demo recording (4K master rebuilt by `v2/recording/`) |
+| Trailer render | 60 s, 1920x1080, with score and SFX |
+| Cutdown render | 30 s, 1920x1080 |
+| Teaser renders | 15 s in three aspects (+ poster image) |
+| Demo recording | 1080p recording (4K master rebuilt by `v2/recording/`) |
 
 Pipeline (each step has a README in its folder):
 
@@ -86,7 +88,7 @@ Pipeline (each step has a README in its folder):
 | Path | What it is |
 |---|---|
 | `brand/` | Brand facts: `wordmark.txt`, `brand.json` (name, tagline, warm-notes palette, Inter + JetBrains Mono OFL, install lines). |
-| `recording/` | VHS recording of the scripted session (`hoocode.tape`, `run-mock.sh`, `reset-sample.sh`). |
+| `recording/` | VHS recording of the scripted session (tape source plus `run-mock.sh` and `reset-sample.sh`). |
 | `trailer/` | 45 s HyperFrames project wrapping the recording (`storyboard.md` is the scene plan). |
 | `teaser/` | The 15 s social teaser (see `teaser/`). |
 | `out/` | Generated media, committed per `.gitignore`. |
